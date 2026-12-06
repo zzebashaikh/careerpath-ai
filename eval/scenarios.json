@@ -1,0 +1,144 @@
+{
+  "scenarios": [
+    {
+      "id": "s01_marketing_to_ds",
+      "name": "Marketing Manager → Data Scientist",
+      "current_skill_ids": ["digital_marketing", "campaign_mgmt", "analytics_marketing", "communication", "sql"],
+      "current_skills_text": "Marketing manager with campaign analytics and basic SQL",
+      "target_role_id": "data_scientist",
+      "hours_per_week": 8,
+      "ground_truth": {
+        "must_cover_skills": ["python", "statistics", "data_wrangling", "ml_fundamentals", "pandas", "data_viz"],
+        "optimal_course_ids": ["COURSERA-PY-101", "COURSERA-STAT-101", "COURSERA-PANDAS-101", "COURSERA-VIZ-101", "COURSERA-ML-101"],
+        "acceptable_extra_courses": ["COURSERA-PY-201", "COURSERA-WRANGLE-101", "COURSERA-ML-201", "COURSERA-FEATURE-101", "COURSERA-COMM-101", "COURSERA-AB-101", "COURSERA-SQL-101"],
+        "week_range": [12, 50]
+      }
+    },
+    {
+      "id": "s02_teacher_to_ux",
+      "name": "Teacher → UX Designer",
+      "current_skill_ids": ["teaching", "communication", "presentation", "critical_thinking"],
+      "current_skills_text": "High school teacher transitioning to UX",
+      "target_role_id": "ux_designer",
+      "hours_per_week": 10,
+      "ground_truth": {
+        "must_cover_skills": ["user_research", "wireframing", "prototyping", "figma", "usability", "ui_design"],
+        "optimal_course_ids": ["COURSERA-UX-101", "COURSERA-UX-201", "COURSERA-WIRE-101", "COURSERA-PROTO-101", "COURSERA-UI-101", "COURSERA-USAB-101"],
+        "acceptable_extra_courses": ["COURSERA-DSYS-101", "COURSERA-COMM-101"],
+        "week_range": [10, 35]
+      }
+    },
+    {
+      "id": "s03_swe_to_mle",
+      "name": "Software Engineer → Machine Learning Engineer",
+      "current_skill_ids": ["python", "git", "apis", "docker", "linux", "software_engineering"],
+      "current_skills_text": "Backend SWE with Python, Git, Docker",
+      "target_role_id": "ml_engineer",
+      "hours_per_week": 10,
+      "ground_truth": {
+        "must_cover_skills": ["ml_fundamentals", "supervised_ml", "deep_learning", "mlops", "model_eval"],
+        "optimal_course_ids": ["COURSERA-STAT-101", "COURSERA-PANDAS-101", "COURSERA-ML-101", "COURSERA-ML-201", "COURSERA-DL-101", "COURSERA-MLOPS-101"],
+        "acceptable_extra_courses": ["COURSERA-PY-101", "COURSERA-PY-201", "COURSERA-FEATURE-101", "COURSERA-DOCKER-101", "COURSERA-UNSUP-101", "COURSERA-LINUX-101"],
+        "week_range": [15, 55]
+      }
+    },
+    {
+      "id": "s04_econ_to_fin",
+      "name": "Economics Graduate → Financial Analyst",
+      "current_skill_ids": ["statistics", "critical_thinking", "communication", "excel_finance"],
+      "current_skills_text": "Economics graduate with stats and Excel",
+      "target_role_id": "financial_analyst",
+      "hours_per_week": 8,
+      "ground_truth": {
+        "must_cover_skills": ["financial_analysis", "accounting_basics"],
+        "optimal_course_ids": ["COURSERA-FIN-101", "COURSERA-ACCT-101", "COURSERA-FIN-201"],
+        "acceptable_extra_courses": ["COURSERA-VIZ-101", "COURSERA-STAT-101", "COURSERA-COMM-101", "COURSERA-SQL-101", "COURSERA-BI-101"],
+        "week_range": [6, 40]
+      }
+    },
+    {
+      "id": "s05_ba_to_pm",
+      "name": "Business Analyst → Product Manager",
+      "current_skill_ids": ["business_analysis", "requirements_gathering", "communication", "sql", "critical_thinking"],
+      "current_skills_text": "BA with requirements and stakeholder work",
+      "target_role_id": "product_manager",
+      "hours_per_week": 8,
+      "ground_truth": {
+        "must_cover_skills": ["product_strategy", "roadmapping", "user_stories", "metrics", "agile"],
+        "optimal_course_ids": ["COURSERA-PM-101", "COURSERA-PM-201", "COURSERA-METRICS-101", "COURSERA-STORIES-101"],
+        "acceptable_extra_courses": ["COURSERA-COMM-101", "COURSERA-PM-SOFT-101", "COURSERA-UX-101", "COURSERA-AB-101", "COURSERA-PROJ-101", "COURSERA-BA-101"],
+        "week_range": [6, 30]
+      }
+    },
+    {
+      "id": "s06_analyst_to_ds",
+      "name": "Data Analyst → Data Scientist",
+      "current_skill_ids": ["sql", "data_viz", "statistics", "data_wrangling", "python", "pandas", "communication"],
+      "current_skills_text": "Data analyst comfortable with SQL and pandas",
+      "target_role_id": "data_scientist",
+      "hours_per_week": 8,
+      "ground_truth": {
+        "must_cover_skills": ["ml_fundamentals", "model_eval"],
+        "optimal_course_ids": ["COURSERA-ML-101", "COURSERA-ML-201"],
+        "acceptable_extra_courses": ["COURSERA-STAT-101", "COURSERA-PANDAS-101", "COURSERA-FEATURE-101", "COURSERA-PY-101", "COURSERA-PY-201", "COURSERA-VIZ-101", "COURSERA-AB-101"],
+        "week_range": [5, 35]
+      }
+    },
+    {
+      "id": "s07_marketer_to_mkt_analyst",
+      "name": "Digital Marketer → Digital Marketing Analyst",
+      "current_skill_ids": ["digital_marketing", "campaign_mgmt", "content_strategy", "communication"],
+      "current_skills_text": "Digital marketer expanding into analytics",
+      "target_role_id": "digital_marketing_analyst",
+      "hours_per_week": 8,
+      "ground_truth": {
+        "must_cover_skills": ["analytics_marketing", "seo", "sql", "ab_testing"],
+        "optimal_course_ids": ["COURSERA-MKT-ANALYTICS-101", "COURSERA-SEO-101", "COURSERA-SQL-101", "COURSERA-AB-101"],
+        "acceptable_extra_courses": ["COURSERA-MKT-101", "COURSERA-STAT-101", "COURSERA-PY-101", "COURSERA-VIZ-101", "COURSERA-CONTENT-101", "COURSERA-PANDAS-101"],
+        "week_range": [6, 45]
+      }
+    },
+    {
+      "id": "s08_dev_to_cloud",
+      "name": "Software Developer → Cloud Engineer",
+      "current_skill_ids": ["python", "git", "linux", "software_engineering"],
+      "current_skills_text": "Developer learning cloud infrastructure",
+      "target_role_id": "cloud_engineer",
+      "hours_per_week": 10,
+      "ground_truth": {
+        "must_cover_skills": ["docker", "kubernetes", "aws", "ci_cd"],
+        "optimal_course_ids": ["COURSERA-DOCKER-101", "COURSERA-K8S-101", "COURSERA-AWS-101", "COURSERA-CICD-101"],
+        "acceptable_extra_courses": ["COURSERA-LINUX-101", "COURSERA-GIT-101", "COURSERA-PY-101", "COURSERA-API-101"],
+        "week_range": [6, 28]
+      }
+    },
+    {
+      "id": "s09_coord_to_ba",
+      "name": "Project Coordinator → Business Analyst",
+      "current_skill_ids": ["project_mgmt", "communication", "presentation", "agile"],
+      "current_skills_text": "Project coordinator moving into BA",
+      "target_role_id": "business_analyst",
+      "hours_per_week": 8,
+      "ground_truth": {
+        "must_cover_skills": ["business_analysis", "requirements_gathering", "sql"],
+        "optimal_course_ids": ["COURSERA-BA-101", "COURSERA-SQL-101"],
+        "acceptable_extra_courses": ["COURSERA-VIZ-101", "COURSERA-COMM-101", "COURSERA-PROJ-101", "COURSERA-PM-201", "COURSERA-CRIT-101"],
+        "week_range": [4, 25]
+      }
+    },
+    {
+      "id": "s10_fin_grad_to_analyst",
+      "name": "Finance Graduate → Data Analyst",
+      "current_skill_ids": ["financial_analysis", "accounting_basics", "excel_finance", "communication"],
+      "current_skills_text": "Finance graduate pivoting to data analytics",
+      "target_role_id": "data_analyst",
+      "hours_per_week": 8,
+      "ground_truth": {
+        "must_cover_skills": ["sql", "data_viz", "data_wrangling", "statistics"],
+        "optimal_course_ids": ["COURSERA-SQL-101", "COURSERA-PY-101", "COURSERA-PANDAS-101", "COURSERA-VIZ-101", "COURSERA-STAT-101"],
+        "acceptable_extra_courses": ["COURSERA-WRANGLE-101", "COURSERA-BI-101", "COURSERA-AB-101", "COURSERA-COMM-101", "COURSERA-FIN-101", "COURSERA-ACCT-101"],
+        "week_range": [8, 60]
+      }
+    }
+  ]
+}

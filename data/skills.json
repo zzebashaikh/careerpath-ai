@@ -1,0 +1,122 @@
+{
+  "domains": [
+    {
+      "id": "programming",
+      "name": "Programming & Software",
+      "skills": [
+        {"id": "python", "name": "Python", "domain": "programming"},
+        {"id": "sql", "name": "SQL", "domain": "programming"},
+        {"id": "javascript", "name": "JavaScript", "domain": "programming"},
+        {"id": "r_lang", "name": "R", "domain": "programming"},
+        {"id": "git", "name": "Git & Version Control", "domain": "programming"},
+        {"id": "apis", "name": "APIs & REST", "domain": "programming"}
+      ]
+    },
+    {
+      "id": "data_science",
+      "name": "Data Science & Analytics",
+      "skills": [
+        {"id": "statistics", "name": "Statistics", "domain": "data_science"},
+        {"id": "data_wrangling", "name": "Data Wrangling", "domain": "data_science"},
+        {"id": "data_viz", "name": "Data Visualization", "domain": "data_science"},
+        {"id": "ml_fundamentals", "name": "Machine Learning Fundamentals", "domain": "data_science"},
+        {"id": "feature_eng", "name": "Feature Engineering", "domain": "data_science"},
+        {"id": "ab_testing", "name": "A/B Testing", "domain": "data_science"},
+        {"id": "pandas", "name": "Pandas / DataFrames", "domain": "data_science"},
+        {"id": "numpy", "name": "NumPy", "domain": "data_science"}
+      ]
+    },
+    {
+      "id": "ml_ai",
+      "name": "Machine Learning & AI",
+      "skills": [
+        {"id": "supervised_ml", "name": "Supervised Learning", "domain": "ml_ai"},
+        {"id": "unsupervised_ml", "name": "Unsupervised Learning", "domain": "ml_ai"},
+        {"id": "deep_learning", "name": "Deep Learning", "domain": "ml_ai"},
+        {"id": "nlp", "name": "Natural Language Processing", "domain": "ml_ai"},
+        {"id": "mlops", "name": "MLOps", "domain": "ml_ai"},
+        {"id": "model_eval", "name": "Model Evaluation", "domain": "ml_ai"}
+      ]
+    },
+    {
+      "id": "ux_design",
+      "name": "UX & Product Design",
+      "skills": [
+        {"id": "user_research", "name": "User Research", "domain": "ux_design"},
+        {"id": "wireframing", "name": "Wireframing", "domain": "ux_design"},
+        {"id": "prototyping", "name": "Prototyping", "domain": "ux_design"},
+        {"id": "ui_design", "name": "UI Design", "domain": "ux_design"},
+        {"id": "usability", "name": "Usability Testing", "domain": "ux_design"},
+        {"id": "design_systems", "name": "Design Systems", "domain": "ux_design"},
+        {"id": "figma", "name": "Figma", "domain": "ux_design"},
+        {"id": "information_arch", "name": "Information Architecture", "domain": "ux_design"}
+      ]
+    },
+    {
+      "id": "product",
+      "name": "Product Management",
+      "skills": [
+        {"id": "product_strategy", "name": "Product Strategy", "domain": "product"},
+        {"id": "roadmapping", "name": "Roadmapping", "domain": "product"},
+        {"id": "user_stories", "name": "User Stories & Requirements", "domain": "product"},
+        {"id": "metrics", "name": "Product Metrics", "domain": "product"},
+        {"id": "stakeholder_mgmt", "name": "Stakeholder Management", "domain": "product"},
+        {"id": "agile", "name": "Agile / Scrum", "domain": "product"}
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing & Growth",
+      "skills": [
+        {"id": "digital_marketing", "name": "Digital Marketing", "domain": "marketing"},
+        {"id": "seo", "name": "SEO", "domain": "marketing"},
+        {"id": "content_strategy", "name": "Content Strategy", "domain": "marketing"},
+        {"id": "analytics_marketing", "name": "Marketing Analytics", "domain": "marketing"},
+        {"id": "campaign_mgmt", "name": "Campaign Management", "domain": "marketing"}
+      ]
+    },
+    {
+      "id": "cloud_eng",
+      "name": "Cloud & Engineering",
+      "skills": [
+        {"id": "linux", "name": "Linux / Shell", "domain": "cloud_eng"},
+        {"id": "docker", "name": "Docker", "domain": "cloud_eng"},
+        {"id": "kubernetes", "name": "Kubernetes", "domain": "cloud_eng"},
+        {"id": "aws", "name": "AWS Fundamentals", "domain": "cloud_eng"},
+        {"id": "ci_cd", "name": "CI/CD", "domain": "cloud_eng"},
+        {"id": "data_engineering", "name": "Data Engineering", "domain": "cloud_eng"}
+      ]
+    },
+    {
+      "id": "soft_skills",
+      "name": "Professional & Soft Skills",
+      "skills": [
+        {"id": "communication", "name": "Communication", "domain": "soft_skills"},
+        {"id": "presentation", "name": "Presentation Skills", "domain": "soft_skills"},
+        {"id": "project_mgmt", "name": "Project Management", "domain": "soft_skills"},
+        {"id": "teaching", "name": "Teaching / Facilitation", "domain": "soft_skills"},
+        {"id": "critical_thinking", "name": "Critical Thinking", "domain": "soft_skills"}
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Finance & Accounting",
+      "skills": [
+        {"id": "financial_analysis", "name": "Financial Analysis", "domain": "finance"},
+        {"id": "accounting_basics", "name": "Accounting Basics", "domain": "finance"},
+        {"id": "excel", "name": "Excel", "domain": "finance"},
+        {"id": "excel_finance", "name": "Excel for Finance", "domain": "finance"},
+        {"id": "business_intelligence", "name": "Business Intelligence", "domain": "finance"}
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business Analysis & Engineering",
+      "skills": [
+        {"id": "business_analysis", "name": "Business Analysis", "domain": "business"},
+        {"id": "requirements_gathering", "name": "Requirements Gathering", "domain": "business"},
+        {"id": "software_engineering", "name": "Software Engineering", "domain": "business"}
+      ]
+    }
+  ]
+}

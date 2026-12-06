@@ -1,0 +1,928 @@
+{
+  "courses": [
+    {
+      "catalog_id": "COURSERA-PY-101",
+      "title": "Python for Everybody",
+      "skills_taught": [
+        "python"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 40,
+      "difficulty": "beginner",
+      "provider": "University of Michigan",
+      "description": "Python for Everybody is a curated demonstration course (difficulty: beginner) that teaches: python. No prerequisites. Estimated learning time: 40 hours. Provider (demo label): University of Michigan.",
+      "category": "Programming",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-PY-201",
+      "title": "Python Data Structures",
+      "skills_taught": [
+        "python",
+        "numpy"
+      ],
+      "prerequisites": [
+        "COURSERA-PY-101"
+      ],
+      "estimated_hours": 25,
+      "difficulty": "beginner",
+      "provider": "University of Michigan",
+      "description": "Python Data Structures is a curated demonstration course (difficulty: beginner) that teaches: python, numpy. Prerequisites: COURSERA-PY-101. Estimated learning time: 25 hours. Provider (demo label): University of Michigan.",
+      "category": "Programming",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-SQL-101",
+      "title": "SQL for Data Science",
+      "skills_taught": [
+        "sql"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 20,
+      "difficulty": "beginner",
+      "provider": "UC Davis",
+      "description": "SQL for Data Science is a curated demonstration course (difficulty: beginner) that teaches: sql. No prerequisites. Estimated learning time: 20 hours. Provider (demo label): UC Davis.",
+      "category": "Data Analysis",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-SQL-201",
+      "title": "Advanced SQL for Data Engineers",
+      "skills_taught": [
+        "sql",
+        "data_engineering"
+      ],
+      "prerequisites": [
+        "COURSERA-SQL-101"
+      ],
+      "estimated_hours": 30,
+      "difficulty": "intermediate",
+      "provider": "Meta",
+      "description": "Advanced SQL for Data Engineers is a curated demonstration course (difficulty: intermediate) that teaches: sql, data_engineering. Prerequisites: COURSERA-SQL-101. Estimated learning time: 30 hours. Provider (demo label): Meta.",
+      "category": "Data Analysis",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-STAT-101",
+      "title": "Statistics with Python",
+      "skills_taught": [
+        "statistics",
+        "python"
+      ],
+      "prerequisites": [
+        "COURSERA-PY-101"
+      ],
+      "estimated_hours": 35,
+      "difficulty": "beginner",
+      "provider": "University of Michigan",
+      "description": "Statistics with Python is a curated demonstration course (difficulty: beginner) that teaches: statistics, python. Prerequisites: COURSERA-PY-101. Estimated learning time: 35 hours. Provider (demo label): University of Michigan.",
+      "category": "Statistics",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-PANDAS-101",
+      "title": "Data Analysis with Pandas",
+      "skills_taught": [
+        "pandas",
+        "data_wrangling",
+        "numpy"
+      ],
+      "prerequisites": [
+        "COURSERA-PY-101"
+      ],
+      "estimated_hours": 28,
+      "difficulty": "beginner",
+      "provider": "IBM",
+      "description": "Data Analysis with Pandas is a curated demonstration course (difficulty: beginner) that teaches: pandas, data_wrangling, numpy. Prerequisites: COURSERA-PY-101. Estimated learning time: 28 hours. Provider (demo label): IBM.",
+      "category": "Data Analysis",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-VIZ-101",
+      "title": "Data Visualization with Python",
+      "skills_taught": [
+        "data_viz",
+        "python"
+      ],
+      "prerequisites": [
+        "COURSERA-PANDAS-101"
+      ],
+      "estimated_hours": 22,
+      "difficulty": "beginner",
+      "provider": "IBM",
+      "description": "Data Visualization with Python is a curated demonstration course (difficulty: beginner) that teaches: data_viz, python. Prerequisites: COURSERA-PANDAS-101. Estimated learning time: 22 hours. Provider (demo label): IBM.",
+      "category": "Data Analysis",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-ML-101",
+      "title": "Machine Learning Foundations",
+      "skills_taught": [
+        "ml_fundamentals",
+        "supervised_ml",
+        "model_eval"
+      ],
+      "prerequisites": [
+        "COURSERA-STAT-101",
+        "COURSERA-PANDAS-101"
+      ],
+      "estimated_hours": 45,
+      "difficulty": "intermediate",
+      "provider": "Stanford / DeepLearning.AI",
+      "description": "Machine Learning Foundations is a curated demonstration course (difficulty: intermediate) that teaches: ml_fundamentals, supervised_ml, model_eval. Prerequisites: COURSERA-STAT-101, COURSERA-PANDAS-101. Estimated learning time: 45 hours. Provider (demo label): Stanford / DeepLearning.AI.",
+      "category": "Machine Learning",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-ML-201",
+      "title": "Applied Machine Learning in Python",
+      "skills_taught": [
+        "ml_fundamentals",
+        "feature_eng",
+        "model_eval",
+        "supervised_ml"
+      ],
+      "prerequisites": [
+        "COURSERA-ML-101"
+      ],
+      "estimated_hours": 40,
+      "difficulty": "intermediate",
+      "provider": "University of Michigan",
+      "description": "Applied Machine Learning in Python is a curated demonstration course (difficulty: intermediate) that teaches: ml_fundamentals, feature_eng, model_eval, supervised_ml. Prerequisites: COURSERA-ML-101. Estimated learning time: 40 hours. Provider (demo label): University of Michigan.",
+      "category": "Machine Learning",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-UNSUP-101",
+      "title": "Unsupervised Learning",
+      "skills_taught": [
+        "unsupervised_ml",
+        "ml_fundamentals"
+      ],
+      "prerequisites": [
+        "COURSERA-ML-101"
+      ],
+      "estimated_hours": 24,
+      "difficulty": "intermediate",
+      "provider": "IBM",
+      "description": "Unsupervised Learning is a curated demonstration course (difficulty: intermediate) that teaches: unsupervised_ml, ml_fundamentals. Prerequisites: COURSERA-ML-101. Estimated learning time: 24 hours. Provider (demo label): IBM.",
+      "category": "Machine Learning",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-DL-101",
+      "title": "Neural Networks and Deep Learning",
+      "skills_taught": [
+        "deep_learning"
+      ],
+      "prerequisites": [
+        "COURSERA-ML-101",
+        "COURSERA-PY-201"
+      ],
+      "estimated_hours": 36,
+      "difficulty": "intermediate",
+      "provider": "DeepLearning.AI",
+      "description": "Neural Networks and Deep Learning is a curated demonstration course (difficulty: intermediate) that teaches: deep_learning. Prerequisites: COURSERA-ML-101, COURSERA-PY-201. Estimated learning time: 36 hours. Provider (demo label): DeepLearning.AI.",
+      "category": "Machine Learning",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-NLP-101",
+      "title": "Natural Language Processing Specialization Intro",
+      "skills_taught": [
+        "nlp",
+        "deep_learning"
+      ],
+      "prerequisites": [
+        "COURSERA-DL-101"
+      ],
+      "estimated_hours": 32,
+      "difficulty": "intermediate",
+      "provider": "DeepLearning.AI",
+      "description": "Natural Language Processing Specialization Intro is a curated demonstration course (difficulty: intermediate) that teaches: nlp, deep_learning. Prerequisites: COURSERA-DL-101. Estimated learning time: 32 hours. Provider (demo label): DeepLearning.AI.",
+      "category": "Machine Learning",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-MLOPS-101",
+      "title": "MLOps Fundamentals",
+      "skills_taught": [
+        "mlops",
+        "model_eval"
+      ],
+      "prerequisites": [
+        "COURSERA-ML-201",
+        "COURSERA-DOCKER-101"
+      ],
+      "estimated_hours": 30,
+      "difficulty": "intermediate",
+      "provider": "DeepLearning.AI",
+      "description": "MLOps Fundamentals is a curated demonstration course (difficulty: intermediate) that teaches: mlops, model_eval. Prerequisites: COURSERA-ML-201, COURSERA-DOCKER-101. Estimated learning time: 30 hours. Provider (demo label): DeepLearning.AI.",
+      "category": "Machine Learning",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-GIT-101",
+      "title": "Version Control with Git",
+      "skills_taught": [
+        "git"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 12,
+      "difficulty": "beginner",
+      "provider": "Atlassian",
+      "description": "Version Control with Git is a curated demonstration course (difficulty: beginner) that teaches: git. No prerequisites. Estimated learning time: 12 hours. Provider (demo label): Atlassian.",
+      "category": "Programming",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-API-101",
+      "title": "API Design and REST Fundamentals",
+      "skills_taught": [
+        "apis"
+      ],
+      "prerequisites": [
+        "COURSERA-PY-101"
+      ],
+      "estimated_hours": 18,
+      "difficulty": "beginner",
+      "provider": "IBM",
+      "description": "API Design and REST Fundamentals is a curated demonstration course (difficulty: beginner) that teaches: apis. Prerequisites: COURSERA-PY-101. Estimated learning time: 18 hours. Provider (demo label): IBM.",
+      "category": "Programming",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-DOCKER-101",
+      "title": "Docker for Developers",
+      "skills_taught": [
+        "docker"
+      ],
+      "prerequisites": [
+        "COURSERA-LINUX-101"
+      ],
+      "estimated_hours": 20,
+      "difficulty": "beginner",
+      "provider": "IBM",
+      "description": "Docker for Developers is a curated demonstration course (difficulty: beginner) that teaches: docker. Prerequisites: COURSERA-LINUX-101. Estimated learning time: 20 hours. Provider (demo label): IBM.",
+      "category": "Cloud Computing",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-K8S-101",
+      "title": "Kubernetes Basics",
+      "skills_taught": [
+        "kubernetes"
+      ],
+      "prerequisites": [
+        "COURSERA-DOCKER-101"
+      ],
+      "estimated_hours": 28,
+      "difficulty": "intermediate",
+      "provider": "Google Cloud",
+      "description": "Kubernetes Basics is a curated demonstration course (difficulty: intermediate) that teaches: kubernetes. Prerequisites: COURSERA-DOCKER-101. Estimated learning time: 28 hours. Provider (demo label): Google Cloud.",
+      "category": "Cloud Computing",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-AWS-101",
+      "title": "AWS Cloud Practitioner Essentials",
+      "skills_taught": [
+        "aws"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 25,
+      "difficulty": "beginner",
+      "provider": "Amazon Web Services",
+      "description": "AWS Cloud Practitioner Essentials is a curated demonstration course (difficulty: beginner) that teaches: aws. No prerequisites. Estimated learning time: 25 hours. Provider (demo label): Amazon Web Services.",
+      "category": "Cloud Computing",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-CICD-101",
+      "title": "Continuous Integration and Continuous Delivery",
+      "skills_taught": [
+        "ci_cd",
+        "git"
+      ],
+      "prerequisites": [
+        "COURSERA-GIT-101",
+        "COURSERA-DOCKER-101"
+      ],
+      "estimated_hours": 22,
+      "difficulty": "intermediate",
+      "provider": "IBM",
+      "description": "Continuous Integration and Continuous Delivery is a curated demonstration course (difficulty: intermediate) that teaches: ci_cd, git. Prerequisites: COURSERA-GIT-101, COURSERA-DOCKER-101. Estimated learning time: 22 hours. Provider (demo label): IBM.",
+      "category": "Cloud Computing",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-LINUX-101",
+      "title": "Linux and Shell Scripting",
+      "skills_taught": [
+        "linux"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 24,
+      "difficulty": "beginner",
+      "provider": "IBM",
+      "description": "Linux and Shell Scripting is a curated demonstration course (difficulty: beginner) that teaches: linux. No prerequisites. Estimated learning time: 24 hours. Provider (demo label): IBM.",
+      "category": "Cloud Computing",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-DE-101",
+      "title": "Introduction to Data Engineering",
+      "skills_taught": [
+        "data_engineering",
+        "sql"
+      ],
+      "prerequisites": [
+        "COURSERA-SQL-101",
+        "COURSERA-PY-101"
+      ],
+      "estimated_hours": 30,
+      "difficulty": "intermediate",
+      "provider": "IBM",
+      "description": "Introduction to Data Engineering is a curated demonstration course (difficulty: intermediate) that teaches: data_engineering, sql. Prerequisites: COURSERA-SQL-101, COURSERA-PY-101. Estimated learning time: 30 hours. Provider (demo label): IBM.",
+      "category": "Data Engineering",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-DE-201",
+      "title": "Building Data Pipelines",
+      "skills_taught": [
+        "data_engineering",
+        "data_wrangling"
+      ],
+      "prerequisites": [
+        "COURSERA-DE-101",
+        "COURSERA-DOCKER-101"
+      ],
+      "estimated_hours": 35,
+      "difficulty": "intermediate",
+      "provider": "Google Cloud",
+      "description": "Building Data Pipelines is a curated demonstration course (difficulty: intermediate) that teaches: data_engineering, data_wrangling. Prerequisites: COURSERA-DE-101, COURSERA-DOCKER-101. Estimated learning time: 35 hours. Provider (demo label): Google Cloud.",
+      "category": "Data Engineering",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-UX-101",
+      "title": "Introduction to User Experience Design",
+      "skills_taught": [
+        "user_research",
+        "information_arch"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 20,
+      "difficulty": "beginner",
+      "provider": "Georgia Tech",
+      "description": "Introduction to User Experience Design is a curated demonstration course (difficulty: beginner) that teaches: user_research, information_arch. No prerequisites. Estimated learning time: 20 hours. Provider (demo label): Georgia Tech.",
+      "category": "UX Design",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-UX-201",
+      "title": "User Research Methods",
+      "skills_taught": [
+        "user_research",
+        "usability"
+      ],
+      "prerequisites": [
+        "COURSERA-UX-101"
+      ],
+      "estimated_hours": 28,
+      "difficulty": "intermediate",
+      "provider": "University of Michigan",
+      "description": "User Research Methods is a curated demonstration course (difficulty: intermediate) that teaches: user_research, usability. Prerequisites: COURSERA-UX-101. Estimated learning time: 28 hours. Provider (demo label): University of Michigan.",
+      "category": "UX Design",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-WIRE-101",
+      "title": "Wireframing and Low-Fidelity Design",
+      "skills_taught": [
+        "wireframing",
+        "information_arch"
+      ],
+      "prerequisites": [
+        "COURSERA-UX-101"
+      ],
+      "estimated_hours": 18,
+      "difficulty": "beginner",
+      "provider": "California Institute of the Arts",
+      "description": "Wireframing and Low-Fidelity Design is a curated demonstration course (difficulty: beginner) that teaches: wireframing, information_arch. Prerequisites: COURSERA-UX-101. Estimated learning time: 18 hours. Provider (demo label): California Institute of the Arts.",
+      "category": "UX Design",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-PROTO-101",
+      "title": "Prototyping in Figma",
+      "skills_taught": [
+        "prototyping",
+        "figma"
+      ],
+      "prerequisites": [
+        "COURSERA-WIRE-101"
+      ],
+      "estimated_hours": 24,
+      "difficulty": "beginner",
+      "provider": "California Institute of the Arts",
+      "description": "Prototyping in Figma is a curated demonstration course (difficulty: beginner) that teaches: prototyping, figma. Prerequisites: COURSERA-WIRE-101. Estimated learning time: 24 hours. Provider (demo label): California Institute of the Arts.",
+      "category": "UX Design",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-UI-101",
+      "title": "Visual Design and UI Fundamentals",
+      "skills_taught": [
+        "ui_design",
+        "figma"
+      ],
+      "prerequisites": [
+        "COURSERA-WIRE-101"
+      ],
+      "estimated_hours": 26,
+      "difficulty": "beginner",
+      "provider": "California Institute of the Arts",
+      "description": "Visual Design and UI Fundamentals is a curated demonstration course (difficulty: beginner) that teaches: ui_design, figma. Prerequisites: COURSERA-WIRE-101. Estimated learning time: 26 hours. Provider (demo label): California Institute of the Arts.",
+      "category": "UX Design",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-USAB-101",
+      "title": "Usability Testing and Evaluation",
+      "skills_taught": [
+        "usability",
+        "user_research"
+      ],
+      "prerequisites": [
+        "COURSERA-UX-201",
+        "COURSERA-PROTO-101"
+      ],
+      "estimated_hours": 20,
+      "difficulty": "intermediate",
+      "provider": "University of Michigan",
+      "description": "Usability Testing and Evaluation is a curated demonstration course (difficulty: intermediate) that teaches: usability, user_research. Prerequisites: COURSERA-UX-201, COURSERA-PROTO-101. Estimated learning time: 20 hours. Provider (demo label): University of Michigan.",
+      "category": "UX Design",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-DSYS-101",
+      "title": "Design Systems Essentials",
+      "skills_taught": [
+        "design_systems",
+        "ui_design"
+      ],
+      "prerequisites": [
+        "COURSERA-UI-101"
+      ],
+      "estimated_hours": 16,
+      "difficulty": "intermediate",
+      "provider": "California Institute of the Arts",
+      "description": "Design Systems Essentials is a curated demonstration course (difficulty: intermediate) that teaches: design_systems, ui_design. Prerequisites: COURSERA-UI-101. Estimated learning time: 16 hours. Provider (demo label): California Institute of the Arts.",
+      "category": "UX Design",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-PM-101",
+      "title": "Digital Product Management Foundations",
+      "skills_taught": [
+        "product_strategy",
+        "roadmapping"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 25,
+      "difficulty": "beginner",
+      "provider": "University of Virginia",
+      "description": "Digital Product Management Foundations is a curated demonstration course (difficulty: beginner) that teaches: product_strategy, roadmapping. No prerequisites. Estimated learning time: 25 hours. Provider (demo label): University of Virginia.",
+      "category": "Product Management",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-PM-201",
+      "title": "Agile Product Delivery",
+      "skills_taught": [
+        "agile",
+        "user_stories",
+        "stakeholder_mgmt"
+      ],
+      "prerequisites": [
+        "COURSERA-PM-101"
+      ],
+      "estimated_hours": 22,
+      "difficulty": "intermediate",
+      "provider": "University of Virginia",
+      "description": "Agile Product Delivery is a curated demonstration course (difficulty: intermediate) that teaches: agile, user_stories, stakeholder_mgmt. Prerequisites: COURSERA-PM-101. Estimated learning time: 22 hours. Provider (demo label): University of Virginia.",
+      "category": "Product Management",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-METRICS-101",
+      "title": "Product Metrics and Analytics",
+      "skills_taught": [
+        "metrics",
+        "ab_testing"
+      ],
+      "prerequisites": [
+        "COURSERA-PM-101"
+      ],
+      "estimated_hours": 20,
+      "difficulty": "intermediate",
+      "provider": "University of Virginia",
+      "description": "Product Metrics and Analytics is a curated demonstration course (difficulty: intermediate) that teaches: metrics, ab_testing. Prerequisites: COURSERA-PM-101. Estimated learning time: 20 hours. Provider (demo label): University of Virginia.",
+      "category": "Product Management",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-AB-101",
+      "title": "A/B Testing and Experimentation",
+      "skills_taught": [
+        "ab_testing",
+        "statistics"
+      ],
+      "prerequisites": [
+        "COURSERA-STAT-101"
+      ],
+      "estimated_hours": 18,
+      "difficulty": "intermediate",
+      "provider": "University of California San Diego",
+      "description": "A/B Testing and Experimentation is a curated demonstration course (difficulty: intermediate) that teaches: ab_testing, statistics. Prerequisites: COURSERA-STAT-101. Estimated learning time: 18 hours. Provider (demo label): University of California San Diego.",
+      "category": "Statistics",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-COMM-101",
+      "title": "Business Communication Skills",
+      "skills_taught": [
+        "communication",
+        "presentation"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 15,
+      "difficulty": "beginner",
+      "provider": "Macquarie University",
+      "description": "Business Communication Skills is a curated demonstration course (difficulty: beginner) that teaches: communication, presentation. No prerequisites. Estimated learning time: 15 hours. Provider (demo label): Macquarie University.",
+      "category": "Communication",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-MKT-101",
+      "title": "Digital Marketing Specialization Intro",
+      "skills_taught": [
+        "digital_marketing",
+        "campaign_mgmt"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 30,
+      "difficulty": "beginner",
+      "provider": "University of Illinois",
+      "description": "Digital Marketing Specialization Intro is a curated demonstration course (difficulty: beginner) that teaches: digital_marketing, campaign_mgmt. No prerequisites. Estimated learning time: 30 hours. Provider (demo label): University of Illinois.",
+      "category": "Marketing",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-SEO-101",
+      "title": "SEO Strategies",
+      "skills_taught": [
+        "seo",
+        "content_strategy"
+      ],
+      "prerequisites": [
+        "COURSERA-MKT-101"
+      ],
+      "estimated_hours": 18,
+      "difficulty": "beginner",
+      "provider": "University of California Davis",
+      "description": "SEO Strategies is a curated demonstration course (difficulty: beginner) that teaches: seo, content_strategy. Prerequisites: COURSERA-MKT-101. Estimated learning time: 18 hours. Provider (demo label): University of California Davis.",
+      "category": "Marketing",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-MKT-ANALYTICS-101",
+      "title": "Marketing Analytics",
+      "skills_taught": [
+        "analytics_marketing",
+        "data_viz"
+      ],
+      "prerequisites": [
+        "COURSERA-MKT-101"
+      ],
+      "estimated_hours": 24,
+      "difficulty": "intermediate",
+      "provider": "University of Virginia",
+      "description": "Marketing Analytics is a curated demonstration course (difficulty: intermediate) that teaches: analytics_marketing, data_viz. Prerequisites: COURSERA-MKT-101. Estimated learning time: 24 hours. Provider (demo label): University of Virginia.",
+      "category": "General",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-CONTENT-101",
+      "title": "Content Strategy for Digital Media",
+      "skills_taught": [
+        "content_strategy"
+      ],
+      "prerequisites": [
+        "COURSERA-MKT-101"
+      ],
+      "estimated_hours": 16,
+      "difficulty": "beginner",
+      "provider": "Northwestern University",
+      "description": "Content Strategy for Digital Media is a curated demonstration course (difficulty: beginner) that teaches: content_strategy. Prerequisites: COURSERA-MKT-101. Estimated learning time: 16 hours. Provider (demo label): Northwestern University.",
+      "category": "Marketing",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-JS-101",
+      "title": "JavaScript Programming Essentials",
+      "skills_taught": [
+        "javascript"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 35,
+      "difficulty": "beginner",
+      "provider": "Meta",
+      "description": "JavaScript Programming Essentials is a curated demonstration course (difficulty: beginner) that teaches: javascript. No prerequisites. Estimated learning time: 35 hours. Provider (demo label): Meta.",
+      "category": "Programming",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-JS-201",
+      "title": "Advanced JavaScript and APIs",
+      "skills_taught": [
+        "javascript",
+        "apis"
+      ],
+      "prerequisites": [
+        "COURSERA-JS-101"
+      ],
+      "estimated_hours": 30,
+      "difficulty": "intermediate",
+      "provider": "Meta",
+      "description": "Advanced JavaScript and APIs is a curated demonstration course (difficulty: intermediate) that teaches: javascript, apis. Prerequisites: COURSERA-JS-101. Estimated learning time: 30 hours. Provider (demo label): Meta.",
+      "category": "Programming",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-FE-101",
+      "title": "Introduction to Front-End Development",
+      "skills_taught": [
+        "javascript",
+        "ui_design"
+      ],
+      "prerequisites": [
+        "COURSERA-JS-101"
+      ],
+      "estimated_hours": 28,
+      "difficulty": "beginner",
+      "provider": "Meta",
+      "description": "Introduction to Front-End Development is a curated demonstration course (difficulty: beginner) that teaches: javascript, ui_design. Prerequisites: COURSERA-JS-101. Estimated learning time: 28 hours. Provider (demo label): Meta.",
+      "category": "Programming",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-R-101",
+      "title": "R Programming",
+      "skills_taught": [
+        "r_lang",
+        "statistics"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 32,
+      "difficulty": "beginner",
+      "provider": "Johns Hopkins University",
+      "description": "R Programming is a curated demonstration course (difficulty: beginner) that teaches: r_lang, statistics. No prerequisites. Estimated learning time: 32 hours. Provider (demo label): Johns Hopkins University.",
+      "category": "Statistics",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-PM-SOFT-101",
+      "title": "Stakeholder Communication for PMs",
+      "skills_taught": [
+        "stakeholder_mgmt",
+        "communication",
+        "presentation"
+      ],
+      "prerequisites": [
+        "COURSERA-COMM-101"
+      ],
+      "estimated_hours": 14,
+      "difficulty": "beginner",
+      "provider": "University of Virginia",
+      "description": "Stakeholder Communication for PMs is a curated demonstration course (difficulty: beginner) that teaches: stakeholder_mgmt, communication, presentation. Prerequisites: COURSERA-COMM-101. Estimated learning time: 14 hours. Provider (demo label): University of Virginia.",
+      "category": "General",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-PROJ-101",
+      "title": "Project Management Principles",
+      "skills_taught": [
+        "project_mgmt",
+        "agile"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 20,
+      "difficulty": "beginner",
+      "provider": "Google",
+      "description": "Project Management Principles is a curated demonstration course (difficulty: beginner) that teaches: project_mgmt, agile. No prerequisites. Estimated learning time: 20 hours. Provider (demo label): Google.",
+      "category": "Project Management",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-CRIT-101",
+      "title": "Critical Thinking Skills for Professionals",
+      "skills_taught": [
+        "critical_thinking"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 12,
+      "difficulty": "beginner",
+      "provider": "University of California Davis",
+      "description": "Critical Thinking Skills for Professionals is a curated demonstration course (difficulty: beginner) that teaches: critical_thinking. No prerequisites. Estimated learning time: 12 hours. Provider (demo label): University of California Davis.",
+      "category": "Communication",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-TEACH-101",
+      "title": "Learning How to Learn / Facilitation Basics",
+      "skills_taught": [
+        "teaching",
+        "communication"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 15,
+      "difficulty": "beginner",
+      "provider": "Deep Teaching Solutions",
+      "description": "Learning How to Learn / Facilitation Basics is a curated demonstration course (difficulty: beginner) that teaches: teaching, communication. No prerequisites. Estimated learning time: 15 hours. Provider (demo label): Deep Teaching Solutions.",
+      "category": "Communication",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-FEATURE-101",
+      "title": "Feature Engineering for ML",
+      "skills_taught": [
+        "feature_eng",
+        "data_wrangling"
+      ],
+      "prerequisites": [
+        "COURSERA-ML-101",
+        "COURSERA-PANDAS-101"
+      ],
+      "estimated_hours": 22,
+      "difficulty": "intermediate",
+      "provider": "Google Cloud",
+      "description": "Feature Engineering for ML is a curated demonstration course (difficulty: intermediate) that teaches: feature_eng, data_wrangling. Prerequisites: COURSERA-ML-101, COURSERA-PANDAS-101. Estimated learning time: 22 hours. Provider (demo label): Google Cloud.",
+      "category": "Machine Learning",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-WRANGLE-101",
+      "title": "Data Wrangling and Cleaning",
+      "skills_taught": [
+        "data_wrangling",
+        "pandas"
+      ],
+      "prerequisites": [
+        "COURSERA-PANDAS-101"
+      ],
+      "estimated_hours": 20,
+      "difficulty": "beginner",
+      "provider": "Johns Hopkins University",
+      "description": "Data Wrangling and Cleaning is a curated demonstration course (difficulty: beginner) that teaches: data_wrangling, pandas. Prerequisites: COURSERA-PANDAS-101. Estimated learning time: 20 hours. Provider (demo label): Johns Hopkins University.",
+      "category": "Data Analysis",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-GROWTH-101",
+      "title": "Growth Product Strategy",
+      "skills_taught": [
+        "product_strategy",
+        "metrics",
+        "digital_marketing"
+      ],
+      "prerequisites": [
+        "COURSERA-PM-101",
+        "COURSERA-METRICS-101"
+      ],
+      "estimated_hours": 22,
+      "difficulty": "intermediate",
+      "provider": "University of Virginia",
+      "description": "Growth Product Strategy is a curated demonstration course (difficulty: intermediate) that teaches: product_strategy, metrics, digital_marketing. Prerequisites: COURSERA-PM-101, COURSERA-METRICS-101. Estimated learning time: 22 hours. Provider (demo label): University of Virginia.",
+      "category": "Product Management",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-STORIES-101",
+      "title": "Writing Effective User Stories",
+      "skills_taught": [
+        "user_stories",
+        "agile"
+      ],
+      "prerequisites": [
+        "COURSERA-PM-101"
+      ],
+      "estimated_hours": 12,
+      "difficulty": "beginner",
+      "provider": "University of Alberta",
+      "description": "Writing Effective User Stories is a curated demonstration course (difficulty: beginner) that teaches: user_stories, agile. Prerequisites: COURSERA-PM-101. Estimated learning time: 12 hours. Provider (demo label): University of Alberta.",
+      "category": "Product Management",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-FIN-101",
+      "title": "Financial Markets and Analysis Foundations",
+      "description": "Financial Markets and Analysis Foundations is a curated demonstration course (difficulty: beginner) that teaches: financial_analysis, accounting_basics. No prerequisites. Estimated learning time: 28 hours. Provider (demo label): Yale (demo label).",
+      "skills_taught": [
+        "financial_analysis",
+        "accounting_basics"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 28,
+      "difficulty": "beginner",
+      "provider": "Yale (demo label)",
+      "category": "Finance",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-FIN-201",
+      "title": "Corporate Finance Essentials",
+      "description": "Corporate Finance Essentials is a curated demonstration course (difficulty: intermediate) that teaches: financial_analysis, excel_finance. Prerequisites: COURSERA-FIN-101. Estimated learning time: 24 hours. Provider (demo label): University of Illinois (demo label).",
+      "skills_taught": [
+        "financial_analysis",
+        "excel_finance"
+      ],
+      "prerequisites": [
+        "COURSERA-FIN-101"
+      ],
+      "estimated_hours": 24,
+      "difficulty": "intermediate",
+      "provider": "University of Illinois (demo label)",
+      "category": "Finance",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-BI-101",
+      "title": "Business Intelligence and Dashboards",
+      "description": "Business Intelligence and Dashboards is a curated demonstration course (difficulty: beginner) that teaches: business_intelligence, data_viz. Prerequisites: COURSERA-SQL-101. Estimated learning time: 22 hours. Provider (demo label): Tableau Learning (demo label).",
+      "skills_taught": [
+        "business_intelligence",
+        "data_viz"
+      ],
+      "prerequisites": [
+        "COURSERA-SQL-101"
+      ],
+      "estimated_hours": 22,
+      "difficulty": "beginner",
+      "provider": "Tableau Learning (demo label)",
+      "category": "Business Intelligence",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-ACCT-101",
+      "title": "Introduction to Financial Accounting",
+      "description": "Introduction to Financial Accounting is a curated demonstration course (difficulty: beginner) that teaches: accounting_basics. No prerequisites. Estimated learning time: 30 hours. Provider (demo label): University of Pennsylvania (demo label).",
+      "skills_taught": [
+        "accounting_basics"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 30,
+      "difficulty": "beginner",
+      "provider": "University of Pennsylvania (demo label)",
+      "category": "Finance",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-SWE-101",
+      "title": "Software Engineering Foundations",
+      "description": "Software Engineering Foundations is a curated demonstration course (difficulty: beginner) that teaches: software_engineering, git, python. Prerequisites: COURSERA-PY-101, COURSERA-GIT-101. Estimated learning time: 32 hours. Provider (demo label): Duke University (demo label).",
+      "skills_taught": [
+        "software_engineering",
+        "git",
+        "python"
+      ],
+      "prerequisites": [
+        "COURSERA-PY-101",
+        "COURSERA-GIT-101"
+      ],
+      "estimated_hours": 32,
+      "difficulty": "beginner",
+      "provider": "Duke University (demo label)",
+      "category": "Programming",
+      "course_url": null
+    },
+    {
+      "catalog_id": "COURSERA-BA-101",
+      "title": "Business Analysis Essentials",
+      "description": "Business Analysis Essentials is a curated demonstration course (difficulty: beginner) that teaches: business_analysis, requirements_gathering, communication. No prerequisites. Estimated learning time: 20 hours. Provider (demo label): IIBA (demo label).",
+      "skills_taught": [
+        "business_analysis",
+        "requirements_gathering",
+        "communication"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 20,
+      "difficulty": "beginner",
+      "provider": "IIBA (demo label)",
+      "category": "Business Analysis",
+      "course_url": null
+    }
+  ]
+}

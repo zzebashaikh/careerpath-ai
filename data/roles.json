@@ -1,0 +1,169 @@
+{
+  "roles": [
+    {
+      "id": "data_scientist",
+      "title": "Data Scientist",
+      "seniority": "mid",
+      "description": "Analyze data, build predictive models, and communicate insights to stakeholders. Typical path from analytics or marketing backgrounds.",
+      "required_skills": [
+        {"skill_id": "python", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "sql", "level": "intermediate", "importance": 0.9},
+        {"skill_id": "statistics", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "data_wrangling", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "data_viz", "level": "intermediate", "importance": 0.85},
+        {"skill_id": "ml_fundamentals", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "pandas", "level": "intermediate", "importance": 0.9},
+        {"skill_id": "numpy", "level": "beginner", "importance": 0.7},
+        {"skill_id": "model_eval", "level": "intermediate", "importance": 0.8},
+        {"skill_id": "communication", "level": "intermediate", "importance": 0.75}
+      ]
+    },
+    {
+      "id": "data_analyst",
+      "title": "Data Analyst",
+      "seniority": "mid",
+      "description": "Query data, build dashboards, and deliver actionable business insights.",
+      "required_skills": [
+        {"skill_id": "sql", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "data_viz", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "statistics", "level": "beginner", "importance": 0.8},
+        {"skill_id": "data_wrangling", "level": "intermediate", "importance": 0.9},
+        {"skill_id": "python", "level": "beginner", "importance": 0.7},
+        {"skill_id": "business_intelligence", "level": "beginner", "importance": 0.65},
+        {"skill_id": "communication", "level": "intermediate", "importance": 0.85},
+        {"skill_id": "ab_testing", "level": "beginner", "importance": 0.6}
+      ]
+    },
+    {
+      "id": "ux_designer",
+      "title": "UX Designer",
+      "seniority": "mid",
+      "description": "Research users, design flows and interfaces, validate with usability testing.",
+      "required_skills": [
+        {"skill_id": "user_research", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "wireframing", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "prototyping", "level": "intermediate", "importance": 0.9},
+        {"skill_id": "ui_design", "level": "intermediate", "importance": 0.85},
+        {"skill_id": "usability", "level": "intermediate", "importance": 0.9},
+        {"skill_id": "figma", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "information_arch", "level": "beginner", "importance": 0.7},
+        {"skill_id": "design_systems", "level": "beginner", "importance": 0.6},
+        {"skill_id": "communication", "level": "intermediate", "importance": 0.8}
+      ]
+    },
+    {
+      "id": "ml_engineer",
+      "title": "Machine Learning Engineer",
+      "seniority": "mid",
+      "description": "Productionize ML models, build pipelines, and maintain ML systems at scale.",
+      "required_skills": [
+        {"skill_id": "python", "level": "advanced", "importance": 1.0},
+        {"skill_id": "ml_fundamentals", "level": "advanced", "importance": 1.0},
+        {"skill_id": "supervised_ml", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "deep_learning", "level": "intermediate", "importance": 0.85},
+        {"skill_id": "mlops", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "docker", "level": "intermediate", "importance": 0.85},
+        {"skill_id": "git", "level": "intermediate", "importance": 0.8},
+        {"skill_id": "model_eval", "level": "intermediate", "importance": 0.9},
+        {"skill_id": "feature_eng", "level": "intermediate", "importance": 0.8},
+        {"skill_id": "apis", "level": "intermediate", "importance": 0.7}
+      ]
+    },
+    {
+      "id": "product_manager",
+      "title": "Product Manager",
+      "seniority": "mid",
+      "description": "Define product strategy, prioritize roadmaps, and align stakeholders around outcomes.",
+      "required_skills": [
+        {"skill_id": "product_strategy", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "roadmapping", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "user_stories", "level": "intermediate", "importance": 0.9},
+        {"skill_id": "metrics", "level": "intermediate", "importance": 0.9},
+        {"skill_id": "stakeholder_mgmt", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "agile", "level": "intermediate", "importance": 0.85},
+        {"skill_id": "user_research", "level": "beginner", "importance": 0.7},
+        {"skill_id": "ab_testing", "level": "beginner", "importance": 0.65},
+        {"skill_id": "communication", "level": "advanced", "importance": 1.0}
+      ]
+    },
+    {
+      "id": "financial_analyst",
+      "title": "Financial Analyst",
+      "seniority": "mid",
+      "description": "Analyze financial statements, build models, and support investment or planning decisions.",
+      "required_skills": [
+        {"skill_id": "financial_analysis", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "accounting_basics", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "excel_finance", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "statistics", "level": "beginner", "importance": 0.7},
+        {"skill_id": "data_viz", "level": "beginner", "importance": 0.65},
+        {"skill_id": "communication", "level": "intermediate", "importance": 0.85},
+        {"skill_id": "critical_thinking", "level": "intermediate", "importance": 0.8}
+      ]
+    },
+    {
+      "id": "business_analyst",
+      "title": "Business Analyst",
+      "seniority": "mid",
+      "description": "Gather requirements, analyze business processes, and bridge stakeholders with technical teams.",
+      "required_skills": [
+        {"skill_id": "business_analysis", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "requirements_gathering", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "sql", "level": "beginner", "importance": 0.7},
+        {"skill_id": "data_viz", "level": "beginner", "importance": 0.65},
+        {"skill_id": "communication", "level": "advanced", "importance": 1.0},
+        {"skill_id": "stakeholder_mgmt", "level": "intermediate", "importance": 0.85},
+        {"skill_id": "agile", "level": "beginner", "importance": 0.6},
+        {"skill_id": "critical_thinking", "level": "intermediate", "importance": 0.8}
+      ]
+    },
+    {
+      "id": "software_engineer",
+      "title": "Software Engineer",
+      "seniority": "mid",
+      "description": "Design, build, and maintain software systems with solid engineering practices.",
+      "required_skills": [
+        {"skill_id": "python", "level": "intermediate", "importance": 0.9},
+        {"skill_id": "javascript", "level": "intermediate", "importance": 0.75},
+        {"skill_id": "git", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "apis", "level": "intermediate", "importance": 0.9},
+        {"skill_id": "software_engineering", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "linux", "level": "beginner", "importance": 0.6},
+        {"skill_id": "docker", "level": "beginner", "importance": 0.55},
+        {"skill_id": "communication", "level": "beginner", "importance": 0.5}
+      ]
+    },
+    {
+      "id": "digital_marketing_analyst",
+      "title": "Digital Marketing Analyst",
+      "seniority": "mid",
+      "description": "Measure and optimize digital campaigns with analytics, SEO, and experimentation.",
+      "required_skills": [
+        {"skill_id": "digital_marketing", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "analytics_marketing", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "seo", "level": "intermediate", "importance": 0.85},
+        {"skill_id": "data_viz", "level": "beginner", "importance": 0.7},
+        {"skill_id": "sql", "level": "beginner", "importance": 0.65},
+        {"skill_id": "ab_testing", "level": "beginner", "importance": 0.7},
+        {"skill_id": "campaign_mgmt", "level": "intermediate", "importance": 0.8},
+        {"skill_id": "communication", "level": "intermediate", "importance": 0.75}
+      ]
+    },
+    {
+      "id": "cloud_engineer",
+      "title": "Cloud Engineer",
+      "seniority": "mid",
+      "description": "Design and operate cloud infrastructure, containers, and CI/CD pipelines.",
+      "required_skills": [
+        {"skill_id": "linux", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "docker", "level": "intermediate", "importance": 1.0},
+        {"skill_id": "kubernetes", "level": "intermediate", "importance": 0.9},
+        {"skill_id": "aws", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "ci_cd", "level": "intermediate", "importance": 0.95},
+        {"skill_id": "git", "level": "intermediate", "importance": 0.85},
+        {"skill_id": "python", "level": "beginner", "importance": 0.6},
+        {"skill_id": "apis", "level": "beginner", "importance": 0.55}
+      ]
+    }
+  ]
+}
