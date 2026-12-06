@@ -7,26 +7,39 @@ import os
 from functools import lru_cache
 from typing import Optional
 
+from src.timing import timed_stage
+
 DEFAULT_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 
 
 @lru_cache(maxsize=1)
 def _load_model():
-    try:
-        from sentence_transformers import SentenceTransformer
+    """Load once per process — Streamlit reruns reuse this cache."""
+    with timed_stage("embeddings.load_model", detail=DEFAULT_MODEL):
+        try:
+            from sentence_transformers import SentenceTransformer
 
-        return SentenceTransformer(DEFAULT_MODEL)
-    except Exception:
-        return None
+            return SentenceTransformer(DEFAULT_MODEL)
+        except Exception as exc:
+            # Visible failure path; callers may use hash fallback
+            import logging
+
+            logging.getLogger("careerpath.timing").warning(
+                "sentence-transformers unavailable (%s); using hash fallback", exc
+            )
+            return None
 
 
 def embed_texts(texts: list[str]) -> list[list[float]]:
     """Embed texts. Falls back to deterministic hash vectors if ST unavailable."""
-    model = _load_model()
-    if model is not None:
-        vectors = model.encode(texts, show_progress_bar=False)
-        return [v.tolist() for v in vectors]
-    return [_hash_embed(t) for t in texts]
+    with timed_stage("embeddings.encode", detail=f"n={len(texts)}") as stage:
+        model = _load_model()
+        if model is not None:
+            vectors = model.encode(texts, show_progress_bar=False)
+            stage.detail = f"n={len(texts)} backend=sentence-transformers"
+            return [v.tolist() for v in vectors]
+        stage.detail = f"n={len(texts)} backend=hash-fallback"
+        return [_hash_embed(t) for t in texts]
 
 
 def _hash_embed(text: str, dim: int = 384) -> list[float]:
@@ -47,3 +60,8 @@ def _hash_embed(text: str, dim: int = 384) -> list[float]:
 
 def embedding_backend() -> str:
     return "sentence-transformers" if _load_model() is not None else "hash-fallback"
+
+
+def embedding_model_cached() -> bool:
+    """True if the SentenceTransformer singleton is already loaded."""
+    return _load_model.cache_info().hits > 0 or _load_model.cache_info().currsize > 0

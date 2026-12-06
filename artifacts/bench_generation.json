@@ -1,0 +1,372 @@
+{
+  "wall_first_s": 5.017104167025536,
+  "wall_second_s": 0.09413404203951359,
+  "timings_first": [
+    {
+      "stage": "mcp.warm_catalog_single_session",
+      "started_at": 477381.783616,
+      "finished_at": 477384.956662208,
+      "duration_s": 3.1730462080449797,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "catalog.warm_mcp",
+      "started_at": 477381.783575666,
+      "finished_at": 477384.95682475,
+      "duration_s": 3.1732490839785896,
+      "success": true,
+      "error": null,
+      "detail": "courses=56 roles=10 single_session=1"
+    },
+    {
+      "stage": "langgraph.guard_input",
+      "started_at": 477381.780111166,
+      "finished_at": 477384.956852458,
+      "duration_s": 3.1767412920016795,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.parse_current_skills",
+      "started_at": 477384.958572916,
+      "finished_at": 477384.96205775,
+      "duration_s": 0.003484833985567093,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.parse_target_role",
+      "started_at": 477384.962372791,
+      "finished_at": 477384.962469958,
+      "duration_s": 9.716697968542576e-05,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "embeddings.encode",
+      "started_at": 477384.962951041,
+      "finished_at": 477385.652948833,
+      "duration_s": 0.6899977920111269,
+      "success": true,
+      "error": null,
+      "detail": "n=1 backend=sentence-transformers"
+    },
+    {
+      "stage": "chroma.get_collection",
+      "started_at": 477385.6540465,
+      "finished_at": 477386.596354166,
+      "duration_s": 0.9423076660023071,
+      "success": true,
+      "error": null,
+      "detail": "career_catalog"
+    },
+    {
+      "stage": "chroma.query",
+      "started_at": 477385.654000583,
+      "finished_at": 477386.660113166,
+      "duration_s": 1.0061125830397941,
+      "success": true,
+      "error": null,
+      "detail": "n=10"
+    },
+    {
+      "stage": "langgraph.retrieve_relevant_knowledge",
+      "started_at": 477384.962792208,
+      "finished_at": 477386.662536166,
+      "duration_s": 1.6997439580154605,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.compute_skill_gap",
+      "started_at": 477386.669422541,
+      "finished_at": 477386.66976825,
+      "duration_s": 0.0003457090351730585,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.lookup_role_requirements",
+      "started_at": 477386.670031875,
+      "finished_at": 477386.670054041,
+      "duration_s": 2.216600114479661e-05,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.search_relevant_courses",
+      "started_at": 477386.670334333,
+      "finished_at": 477386.670492083,
+      "duration_s": 0.00015775003703311086,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.resolve_prerequisites",
+      "started_at": 477386.670716416,
+      "finished_at": 477386.671169208,
+      "duration_s": 0.0004527920391410589,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.sequence_courses",
+      "started_at": 477386.671371791,
+      "finished_at": 477386.672810208,
+      "duration_s": 0.0014384170062839985,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.estimate_timeline",
+      "started_at": 477386.673120125,
+      "finished_at": 477386.673209708,
+      "duration_s": 8.958298712968826e-05,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.validate_transition_plan",
+      "started_at": 477386.673415208,
+      "finished_at": 477386.673459916,
+      "duration_s": 4.470802377909422e-05,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.human_review",
+      "started_at": 477386.673773041,
+      "finished_at": 477386.673792541,
+      "duration_s": 1.950003206729889e-05,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.finalize",
+      "started_at": 477386.674015958,
+      "finished_at": 477386.674378375,
+      "duration_s": 0.0003624170203693211,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "planner.invoke",
+      "started_at": 477381.756786291,
+      "finished_at": 477386.674780416,
+      "duration_s": 4.917994124989491,
+      "success": true,
+      "error": null,
+      "detail": ""
+    }
+  ],
+  "timings_second": [
+    {
+      "stage": "langgraph.guard_input",
+      "started_at": 477386.678368125,
+      "finished_at": 477386.678543041,
+      "duration_s": 0.00017491600010544062,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.parse_current_skills",
+      "started_at": 477386.678828791,
+      "finished_at": 477386.679342666,
+      "duration_s": 0.0005138749838806689,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.parse_target_role",
+      "started_at": 477386.679522458,
+      "finished_at": 477386.679636125,
+      "duration_s": 0.00011366698890924454,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "embeddings.encode",
+      "started_at": 477386.680105583,
+      "finished_at": 477386.76567425,
+      "duration_s": 0.08556866704020649,
+      "success": true,
+      "error": null,
+      "detail": "n=1 backend=sentence-transformers"
+    },
+    {
+      "stage": "chroma.get_collection",
+      "started_at": 477386.765766416,
+      "finished_at": 477386.766168708,
+      "duration_s": 0.0004022920038551092,
+      "success": true,
+      "error": null,
+      "detail": "career_catalog"
+    },
+    {
+      "stage": "chroma.query",
+      "started_at": 477386.765747125,
+      "finished_at": 477386.767068333,
+      "duration_s": 0.0013212079647928476,
+      "success": true,
+      "error": null,
+      "detail": "n=10"
+    },
+    {
+      "stage": "langgraph.retrieve_relevant_knowledge",
+      "started_at": 477386.679998583,
+      "finished_at": 477386.767127416,
+      "duration_s": 0.08712883299449459,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.compute_skill_gap",
+      "started_at": 477386.767427708,
+      "finished_at": 477386.767544458,
+      "duration_s": 0.00011674995766952634,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.lookup_role_requirements",
+      "started_at": 477386.767731208,
+      "finished_at": 477386.76774925,
+      "duration_s": 1.8041988369077444e-05,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.search_relevant_courses",
+      "started_at": 477386.767920083,
+      "finished_at": 477386.767978708,
+      "duration_s": 5.862500984221697e-05,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.resolve_prerequisites",
+      "started_at": 477386.768138625,
+      "finished_at": 477386.768367166,
+      "duration_s": 0.00022854097187519073,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.sequence_courses",
+      "started_at": 477386.76853225,
+      "finished_at": 477386.768836666,
+      "duration_s": 0.0003044159966520965,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.estimate_timeline",
+      "started_at": 477386.768996666,
+      "finished_at": 477386.769059041,
+      "duration_s": 6.237498018890619e-05,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.validate_transition_plan",
+      "started_at": 477386.769216416,
+      "finished_at": 477386.769256541,
+      "duration_s": 4.012498538941145e-05,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.human_review",
+      "started_at": 477386.769483583,
+      "finished_at": 477386.769498458,
+      "duration_s": 1.487502595409751e-05,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "langgraph.finalize",
+      "started_at": 477386.769707458,
+      "finished_at": 477386.769803083,
+      "duration_s": 9.56250005401671e-05,
+      "success": true,
+      "error": null,
+      "detail": ""
+    },
+    {
+      "stage": "planner.invoke",
+      "started_at": 477386.675875958,
+      "finished_at": 477386.769932541,
+      "duration_s": 0.09405658300966024,
+      "success": true,
+      "error": null,
+      "detail": ""
+    }
+  ],
+  "summary_first": [
+    "mcp.warm_catalog_single_session: 3.173s [OK]",
+    "catalog.warm_mcp: 3.173s [OK] \u2014 courses=56 roles=10 single_session=1",
+    "langgraph.guard_input: 3.177s [OK]",
+    "langgraph.parse_current_skills: 0.003s [OK]",
+    "langgraph.parse_target_role: 0.000s [OK]",
+    "embeddings.encode: 0.690s [OK] \u2014 n=1 backend=sentence-transformers",
+    "chroma.get_collection: 0.942s [OK] \u2014 career_catalog",
+    "chroma.query: 1.006s [OK] \u2014 n=10",
+    "langgraph.retrieve_relevant_knowledge: 1.700s [OK]",
+    "langgraph.compute_skill_gap: 0.000s [OK]",
+    "langgraph.lookup_role_requirements: 0.000s [OK]",
+    "langgraph.search_relevant_courses: 0.000s [OK]",
+    "langgraph.resolve_prerequisites: 0.000s [OK]",
+    "langgraph.sequence_courses: 0.001s [OK]",
+    "langgraph.estimate_timeline: 0.000s [OK]",
+    "langgraph.validate_transition_plan: 0.000s [OK]",
+    "langgraph.human_review: 0.000s [OK]",
+    "langgraph.finalize: 0.000s [OK]",
+    "planner.invoke: 4.918s [OK]"
+  ],
+  "summary_second": [
+    "langgraph.guard_input: 0.000s [OK]",
+    "langgraph.parse_current_skills: 0.001s [OK]",
+    "langgraph.parse_target_role: 0.000s [OK]",
+    "embeddings.encode: 0.086s [OK] \u2014 n=1 backend=sentence-transformers",
+    "chroma.get_collection: 0.000s [OK] \u2014 career_catalog",
+    "chroma.query: 0.001s [OK] \u2014 n=10",
+    "langgraph.retrieve_relevant_knowledge: 0.087s [OK]",
+    "langgraph.compute_skill_gap: 0.000s [OK]",
+    "langgraph.lookup_role_requirements: 0.000s [OK]",
+    "langgraph.search_relevant_courses: 0.000s [OK]",
+    "langgraph.resolve_prerequisites: 0.000s [OK]",
+    "langgraph.sequence_courses: 0.000s [OK]",
+    "langgraph.estimate_timeline: 0.000s [OK]",
+    "langgraph.validate_transition_plan: 0.000s [OK]",
+    "langgraph.human_review: 0.000s [OK]",
+    "langgraph.finalize: 0.000s [OK]",
+    "planner.invoke: 0.094s [OK]"
+  ]
+}

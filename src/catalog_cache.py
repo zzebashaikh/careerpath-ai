@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from src.mcp_client import call_mcp_tools_batch
+from src.mcp_client import warm_catalog_via_mcp
 from src.mcp_server import resources as R
+from src.timing import timed_stage
 
 _CACHE: dict[str, Any] = {
     "courses_by_id": {},
@@ -16,67 +17,41 @@ _CACHE: dict[str, Any] = {
 
 
 def warm_from_mcp() -> str:
-    """Populate cache with a single MCP session (list + hydrate)."""
+    """Populate cache with a single MCP subprocess session (list + hydrate)."""
     global _CACHE
-    try:
-        # First batch: lists
-        courses, roles, skills = call_mcp_tools_batch(
-            [
-                ("list_courses", {}),
-                ("list_roles", {}),
-                ("list_skills", {}),
-            ]
-        )
-        by_id: dict[str, dict] = {}
-        if isinstance(courses, list):
-            hydrate_calls = [
-                ("get_course", {"catalog_id": c["catalog_id"]})
-                for c in courses
-                if c.get("catalog_id")
-            ]
-            # Batch hydrate in chunks of 20 within one session each batch
-            fulls = []
-            for i in range(0, len(hydrate_calls), 25):
-                chunk = hydrate_calls[i : i + 25]
-                fulls.extend(call_mcp_tools_batch(chunk))
-            for full in fulls:
-                if isinstance(full, dict) and full.get("catalog_id") and not full.get("error"):
-                    by_id[full["catalog_id"]] = full
-
-        role_map: dict[str, Any] = {}
-        if isinstance(roles, list):
-            role_calls = [
-                ("get_job_market_skills", {"role_id": r["id"]})
-                for r in roles
-                if r.get("id")
-            ]
-            role_results = call_mcp_tools_batch(role_calls) if role_calls else []
-            for r, req in zip([x for x in roles if x.get("id")], role_results):
-                role_map[r["id"]] = req if isinstance(req, dict) else r
-
-        _CACHE = {
-            "courses_by_id": by_id,
-            "roles": role_map,
-            "skills": skills if isinstance(skills, list) else [],
-            "source": "mcp",
-        }
-        return "mcp"
-    except Exception as exc:
-        warm_from_local()
-        _CACHE["source"] = f"local_fallback:{type(exc).__name__}"
-        return _CACHE["source"]
-
+    with timed_stage("catalog.warm_mcp") as stage:
+        try:
+            # Previously spawned ~5 MCP processes (list + hydrate chunks + roles).
+            payload = warm_catalog_via_mcp()
+            by_id = payload.get("courses_by_id") or {}
+            role_map = payload.get("roles") or {}
+            skills = payload.get("skills") or []
+            _CACHE = {
+                "courses_by_id": by_id,
+                "roles": role_map,
+                "skills": skills if isinstance(skills, list) else [],
+                "source": "mcp",
+            }
+            stage.detail = f"courses={len(by_id)} roles={len(role_map)} single_session=1"
+            return "mcp"
+        except Exception as exc:
+            warm_from_local()
+            _CACHE["source"] = f"local_fallback:{type(exc).__name__}"
+            stage.detail = f"fallback after {type(exc).__name__}: {exc}"
+            # Do not pretend MCP succeeded — surface in cache source
+            return _CACHE["source"]
 
 def warm_from_local() -> None:
     global _CACHE
-    by_id = {c["catalog_id"]: c for c in R.list_courses()}
-    roles = {r["id"]: R.get_job_market_skills(r["id"]) for r in R.list_roles()}
-    _CACHE = {
-        "courses_by_id": by_id,
-        "roles": roles,
-        "skills": R.all_skills_flat(),
-        "source": "local",
-    }
+    with timed_stage("catalog.warm_local"):
+        by_id = {c["catalog_id"]: c for c in R.list_courses()}
+        roles = {r["id"]: R.get_job_market_skills(r["id"]) for r in R.list_roles()}
+        _CACHE = {
+            "courses_by_id": by_id,
+            "roles": roles,
+            "skills": R.all_skills_flat(),
+            "source": "local",
+        }
 
 
 def ensure_warm(prefer_mcp: bool = True) -> str:

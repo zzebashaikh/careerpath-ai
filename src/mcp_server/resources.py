@@ -140,21 +140,23 @@ def resolve_skill_ids_from_text(text: str) -> list[str]:
         phrase = phrase.strip().lower()
         if not phrase:
             return False
-        # Short tokens (e.g. "R", "ml") must be whole words
-        if len(phrase) <= 3:
-            return re.search(rf"\b{re.escape(phrase)}\b", lower) is not None
-        return phrase in lower or re.search(rf"\b{re.escape(phrase)}\b", lower) is not None
+        # Always require word boundaries to avoid substring false positives
+        # (e.g. skill id fragments inside unrelated tokens).
+        return re.search(rf"\b{re.escape(phrase)}\b", lower) is not None
 
     for s in all_skills_flat():
         name = s["name"].lower()
         sid_spaced = s["id"].lower().replace("_", " ")
         if _has(name) or _has(sid_spaced) or _has(s["id"]):
             found.append(s["id"])
-    # alias map
+    # alias map — only taxonomy IDs that exist in skills.json
     aliases = {
         "machine learning": "ml_fundamentals",
         "ml": "ml_fundamentals",
         "deep learning": "deep_learning",
+        "tensorflow": "deep_learning",
+        "pytorch": "deep_learning",
+        "torch": "deep_learning",
         "data visualization": "data_viz",
         "viz": "data_viz",
         "version control": "git",
@@ -167,11 +169,14 @@ def resolve_skill_ids_from_text(text: str) -> list[str]:
         "product management": "product_strategy",
         "microsoft excel": "excel",
         "excel": "excel",
+        "spreadsheet": "excel",
+        "spreadsheets": "excel",
         "excel for finance": "excel_finance",
         "financial excel": "excel_finance",
+        "k8s": "kubernetes",
     }
     for phrase, sid in aliases.items():
-        if _has(phrase) and sid not in found:
+        if _has(phrase) and sid not in found and skill_by_id(sid):
             found.append(sid)
     return found
 
@@ -183,6 +188,7 @@ def match_role_from_text(text: str) -> Optional[str]:
     for r in list_roles():
         if r["id"] in lower or r["title"].lower() in lower:
             return r["id"]
+    # Aliases must resolve to IDs that exist in data/roles.json
     aliases = {
         "data science": "data_scientist",
         "ux": "ux_designer",
@@ -191,14 +197,19 @@ def match_role_from_text(text: str) -> Optional[str]:
         "ml engineer": "ml_engineer",
         "product manager": "product_manager",
         "data analyst": "data_analyst",
-        "devops": "devops_engineer",
-        "digital marketing": "digital_marketer",
-        "frontend": "frontend_dev",
-        "front-end": "frontend_dev",
-        "data engineer": "data_engineer",
-        "growth": "growth_pm",
+        "devops": "cloud_engineer",
+        "digital marketing": "digital_marketing_analyst",
+        "marketing analyst": "digital_marketing_analyst",
+        "frontend": "software_engineer",
+        "front-end": "software_engineer",
+        "data engineer": "data_analyst",
+        "growth": "product_manager",
+        "cloud": "cloud_engineer",
+        "finance": "financial_analyst",
+        "business analyst": "business_analyst",
     }
+    known = {r["id"] for r in list_roles()}
     for phrase, rid in aliases.items():
-        if phrase in lower:
+        if phrase in lower and rid in known:
             return rid
     return None

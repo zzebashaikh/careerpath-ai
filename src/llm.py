@@ -20,16 +20,30 @@ def get_chat_model():
     return ChatOllama(model=model, base_url=base_url, temperature=0.1)
 
 
+_LLM_PING_CACHE: tuple[float, bool] | None = None
+_LLM_PING_TTL_S = float(os.getenv("CAREERPATH_OLLAMA_PING_TTL", "30"))
+
+
 def llm_available() -> bool:
-    """Quick check whether Ollama is reachable."""
+    """Quick check whether Ollama is reachable (cached briefly to avoid sidebar spam)."""
+    global _LLM_PING_CACHE
+    import time
+
+    now = time.monotonic()
+    if _LLM_PING_CACHE is not None:
+        ts, ok = _LLM_PING_CACHE
+        if now - ts < _LLM_PING_TTL_S:
+            return ok
     try:
         import httpx
 
         base = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
         r = httpx.get(f"{base}/api/tags", timeout=2.0)
-        return r.status_code == 200
+        ok = r.status_code == 200
     except Exception:
-        return False
+        ok = False
+    _LLM_PING_CACHE = (now, ok)
+    return ok
 
 
 def parse_with_llm(prompt: str) -> str | None:

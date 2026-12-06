@@ -9,7 +9,8 @@ Nodes:
 
 from __future__ import annotations
 
-from typing import Any, Literal
+import os
+from typing import Any, Callable, Literal
 
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, StateGraph
@@ -17,6 +18,7 @@ from langgraph.types import Command, interrupt
 
 from src import catalog_cache
 from src.agents.skill_extraction_agent import extract_skills_and_role
+from src.timing import get_timings, reset_timings, summary_lines, timed_stage
 from src.guardrails.disclaimers import (
     ADVISORY_DISCLAIMER,
     REFUSAL_JOB_GUARANTEE,
@@ -84,10 +86,21 @@ def parse_current_skills(state: PlannerState) -> dict[str, Any]:
             ],
         )
     )
-    extraction = extract_skills_and_role(
-        text,
-        target_role_hint=state.get("target_role_id") or state.get("target_role_text") or "",
-    )
+    hint = state.get("target_role_id") or state.get("target_role_text") or ""
+    always_extract = os.getenv("CAREERPATH_ALWAYS_EXTRACT", "").lower() in {"1", "true", "yes"}
+
+    # Avoid a second Ollama round-trip when the UI already confirmed taxonomy IDs.
+    # Pydantic AI remains available via Setup "Extract skills" and when IDs are empty.
+    if ids and not always_extract:
+        from src.agents.skill_extraction_agent import _deterministic_extract
+
+        extraction = _deterministic_extract(text, target_role_hint=hint)
+        extraction.confidence_notes = (
+            "skipped_ollama_confirmed_ids (+deterministic_union)"
+        )
+    else:
+        extraction = extract_skills_and_role(text, target_role_hint=hint)
+
     for s in extraction.matched_skills:
         if s.id not in ids:
             ids.append(s.id)
@@ -111,7 +124,7 @@ def parse_current_skills(state: PlannerState) -> dict[str, Any]:
         "unmatched_skill_mentions": extraction.unmatched_mentions,
         "extraction_notes": extraction.confidence_notes,
         "messages": [
-            f"Parsed {len(skills)} current skills via Pydantic AI "
+            f"Parsed {len(skills)} current skills "
             f"({extraction.confidence_notes})."
         ],
     }
@@ -528,23 +541,47 @@ def _route_after_review(state: PlannerState) -> Literal["finalize", "sequence_co
     return "finalize"
 
 
+def _timed_node(name: str, fn: Callable[..., dict[str, Any]]) -> Callable[..., dict[str, Any]]:
+    def _wrapped(state: PlannerState) -> dict[str, Any]:
+        with timed_stage(f"langgraph.{name}"):
+            return fn(state)
+
+    _wrapped.__name__ = getattr(fn, "__name__", name)
+    return _wrapped
+
+
 def _assemble_graph(checkpointer=None):
     g = StateGraph(PlannerState)
 
-    g.add_node("guard_input", guard_input)
-    g.add_node("parse_current_skills", parse_current_skills)
-    g.add_node("parse_target_role", parse_target_role)
-    g.add_node("retrieve_relevant_knowledge", retrieve_relevant_knowledge)
-    g.add_node("compute_skill_gap", compute_skill_gap)
-    g.add_node("lookup_role_requirements", lookup_role_requirements)
-    g.add_node("search_relevant_courses", search_relevant_courses)
-    g.add_node("resolve_prerequisites", resolve_prerequisites_node)
-    g.add_node("sequence_courses", sequence_courses_node)
-    g.add_node("estimate_timeline", estimate_timeline)
-    g.add_node("validate_transition_plan", validate_transition_plan_node)
-    g.add_node("human_review", human_review)
-    g.add_node("finalize", finalize_plan)
-    g.add_node("blocked_end", blocked_end)
+    g.add_node("guard_input", _timed_node("guard_input", guard_input))
+    g.add_node("parse_current_skills", _timed_node("parse_current_skills", parse_current_skills))
+    g.add_node("parse_target_role", _timed_node("parse_target_role", parse_target_role))
+    g.add_node(
+        "retrieve_relevant_knowledge",
+        _timed_node("retrieve_relevant_knowledge", retrieve_relevant_knowledge),
+    )
+    g.add_node("compute_skill_gap", _timed_node("compute_skill_gap", compute_skill_gap))
+    g.add_node(
+        "lookup_role_requirements",
+        _timed_node("lookup_role_requirements", lookup_role_requirements),
+    )
+    g.add_node(
+        "search_relevant_courses",
+        _timed_node("search_relevant_courses", search_relevant_courses),
+    )
+    g.add_node(
+        "resolve_prerequisites",
+        _timed_node("resolve_prerequisites", resolve_prerequisites_node),
+    )
+    g.add_node("sequence_courses", _timed_node("sequence_courses", sequence_courses_node))
+    g.add_node("estimate_timeline", _timed_node("estimate_timeline", estimate_timeline))
+    g.add_node(
+        "validate_transition_plan",
+        _timed_node("validate_transition_plan", validate_transition_plan_node),
+    )
+    g.add_node("human_review", _timed_node("human_review", human_review))
+    g.add_node("finalize", _timed_node("finalize", finalize_plan))
+    g.add_node("blocked_end", _timed_node("blocked_end", blocked_end))
 
     g.set_entry_point("guard_input")
     g.add_conditional_edges(
@@ -652,6 +689,7 @@ def run_planner(
     - Default / eval: soft human-review + re-invoke (use_interrupt=False).
     - Checkpointed: use_interrupt=True with thread_id; resume via resume={...}.
     """
+    reset_timings()
     if not prefer_mcp:
         catalog_cache.reset_cache()
         catalog_cache.warm_from_local()
@@ -676,14 +714,24 @@ def run_planner(
     if human_feedback:
         initial["human_feedback"] = human_feedback
 
+    def _attach_timings(result: dict[str, Any]) -> dict[str, Any]:
+        out = dict(result) if isinstance(result, dict) else {"raw": result}
+        out["stage_timings"] = get_timings()
+        out["timing_summary"] = summary_lines()
+        return out
+
     if use_interrupt and not auto_approve:
         graph = get_checkpoint_graph()
         tid = thread_id or "default-thread"
         config = {"configurable": {"thread_id": tid}}
-        if resume is not None:
-            result = graph.invoke(Command(resume=resume), config=config)
-        else:
-            result = graph.invoke(initial, config=config)
+        with timed_stage(
+            "planner.invoke_interrupt",
+            detail="resume" if resume is not None else "fresh",
+        ):
+            if resume is not None:
+                result = graph.invoke(Command(resume=resume), config=config)
+            else:
+                result = graph.invoke(initial, config=config)
         payload = _extract_interrupt_payload(result)
         if payload is not None:
             # Surface draft fields for UI even while interrupted
@@ -705,14 +753,16 @@ def run_planner(
             ):
                 if key in payload and not merged.get(key):
                     merged[key] = payload[key]
-            return merged
-        return result
+            return _attach_timings(merged)
+        return _attach_timings(result)
 
     graph = get_graph()
-    result = graph.invoke(initial)
+    with timed_stage("planner.invoke"):
+        result = graph.invoke(initial)
 
     if auto_approve and not result.get("plan") and not result.get("blocked") and not result.get("error"):
-        result = graph.invoke({**result, "human_approved": True, "awaiting_review": False})
+        with timed_stage("planner.invoke_auto_approve"):
+            result = graph.invoke({**result, "human_approved": True, "awaiting_review": False})
 
-    return result
+    return _attach_timings(result)
 

@@ -17,10 +17,12 @@ def select_courses_for_gaps(
     already_have_skills: set[str] | None = None,
 ) -> list[str]:
     already_have_skills = already_have_skills or set()
+    # Include every gap skill — including level upgrades for skills the learner
+    # already has at a lower proficiency (those IDs are still in already_have_skills).
     gap_skills: list[str] = []
     for g in gaps:
         sid = g.skill_id if isinstance(g, GapItem) else g["skill_id"]
-        if sid not in already_have_skills:
+        if sid and sid not in gap_skills:
             gap_skills.append(sid)
 
     selected: list[str] = []

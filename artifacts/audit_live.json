@@ -1,0 +1,402 @@
+{
+  "mcp": {
+    "ok": true,
+    "duration_s": 1.196,
+    "tool_count": 11,
+    "discovered": [
+      "list_courses",
+      "get_course",
+      "search_courses_by_skill",
+      "search_courses",
+      "get_course_prerequisites",
+      "list_skills",
+      "get_skill",
+      "get_skill_taxonomy",
+      "list_roles",
+      "get_role_requirements",
+      "get_job_market_skills"
+    ],
+    "calls": {
+      "list_courses:{}": {
+        "ok": true,
+        "type": "list",
+        "preview": "[{'catalog_id': 'COURSERA-PY-101', 'title': 'Python for Everybody', 'skills_taught': ['python'], 'estimated_hours': 40, "
+      },
+      "list_skills:{}": {
+        "ok": true,
+        "type": "list",
+        "preview": "[{'id': 'python', 'name': 'Python', 'domain': 'programming'}, {'id': 'sql', 'name': 'SQL', 'domain': 'programming'}, {'i"
+      },
+      "list_roles:{}": {
+        "ok": true,
+        "type": "list",
+        "preview": "[{'id': 'data_scientist', 'title': 'Data Scientist', 'seniority': 'mid', 'description': 'Analyze data, build predictive "
+      },
+      "get_course:{\"catalog_id\": \"COURSERA-PY-101\"}": {
+        "ok": true,
+        "type": "dict",
+        "preview": "{'catalog_id': 'COURSERA-PY-101', 'title': 'Python for Everybody', 'skills_taught': ['python'], 'prerequisites': [], 'es"
+      },
+      "get_course:{\"catalog_id\": \"DOES-NOT-EXIST\"}": {
+        "ok": true,
+        "type": "dict",
+        "preview": "{'error': 'Course not found: DOES-NOT-EXIST'}"
+      },
+      "search_courses_by_skill:{\"skill_id\": \"python\"}": {
+        "ok": true,
+        "type": "list",
+        "preview": "[{'catalog_id': 'COURSERA-PY-101', 'title': 'Python for Everybody', 'skills_taught': ['python'], 'prerequisites': [], 'e"
+      },
+      "search_courses:{\"query\": \"machine learning\"}": {
+        "ok": true,
+        "type": "list",
+        "preview": "[{'catalog_id': 'COURSERA-ML-101', 'title': 'Machine Learning Foundations', 'skills_taught': ['ml_fundamentals', 'superv"
+      },
+      "get_course_prerequisites:{\"catalog_id\": \"COURSERA-PY-101\"}": {
+        "ok": true,
+        "type": "dict",
+        "preview": "{'catalog_id': 'COURSERA-PY-101', 'prerequisites': []}"
+      },
+      "get_skill:{\"skill_id\": \"python\"}": {
+        "ok": true,
+        "type": "dict",
+        "preview": "{'id': 'python', 'name': 'Python', 'domain': 'programming'}"
+      },
+      "get_skill_taxonomy:{}": {
+        "ok": true,
+        "type": "dict",
+        "preview": "{'domains': [{'id': 'programming', 'name': 'Programming & Software', 'skills': [{'id': 'python', 'name': 'Python', 'doma"
+      },
+      "get_role_requirements:{\"role_id\": \"data_analyst\"}": {
+        "ok": true,
+        "type": "dict",
+        "preview": "{'role_id': 'data_analyst', 'title': 'Data Analyst', 'seniority': 'mid', 'required_skills': [{'skill_id': 'sql', 'level'"
+      },
+      "get_job_market_skills:{\"role_id\": \"data_scientist\"}": {
+        "ok": true,
+        "type": "dict",
+        "preview": "{'role_id': 'data_scientist', 'title': 'Data Scientist', 'job_market_skills': [{'skill_id': 'python', 'skill_name': 'Pyt"
+      },
+      "get_role_requirements:{\"role_id\": \"no_such_role\"}": {
+        "ok": true,
+        "type": "dict",
+        "preview": "{'error': 'Role not found: no_such_role'}"
+      }
+    }
+  },
+  "ollama_reachable": true,
+  "skill_extraction": [
+    {
+      "text": "excel python sql marketing",
+      "role_hint": "data_analyst",
+      "duration_s": 7.691,
+      "notes": "pydantic_ai",
+      "skills": [
+        "python",
+        "sql",
+        "excel"
+      ],
+      "inferred_role": "data_analyst",
+      "unmatched": [
+        "excel_finance",
+        "r_lang"
+      ]
+    },
+    {
+      "text": "I know spreadsheets and a bit of coding",
+      "role_hint": "data_scientist",
+      "duration_s": 5.574,
+      "notes": "pydantic_ai",
+      "skills": [],
+      "inferred_role": "data_scientist",
+      "unmatched": []
+    },
+    {
+      "text": "asdf qwerty zxcv",
+      "role_hint": "ux_designer",
+      "duration_s": 4.009,
+      "notes": "pydantic_ai",
+      "skills": [],
+      "inferred_role": "ux_designer",
+      "unmatched": [
+        "asdf",
+        "qwerty",
+        "zxcv"
+      ]
+    },
+    {
+      "text": "",
+      "role_hint": "product_manager",
+      "duration_s": 1.029,
+      "notes": "pydantic_ai",
+      "skills": [],
+      "inferred_role": "product_manager",
+      "unmatched": []
+    },
+    {
+      "text": "expert in tensorflow pytorch kubernetes transformers",
+      "role_hint": "ml_engineer",
+      "duration_s": 10.421,
+      "notes": "deterministic_fallback (UnexpectedModelBehavior: Exceeded maximum output retries (5))",
+      "skills": [
+        "kubernetes"
+      ],
+      "inferred_role": "ml_engineer",
+      "unmatched": []
+    }
+  ],
+  "rag": [
+    {
+      "role": "Data Analyst",
+      "n": 5,
+      "catalog_ids": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "duration_s": 8.917
+    },
+    {
+      "role": "ML Engineer",
+      "n": 5,
+      "catalog_ids": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "duration_s": 0.015
+    },
+    {
+      "role": "UX Designer",
+      "n": 5,
+      "catalog_ids": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "duration_s": 0.008
+    },
+    {
+      "role": "Nonsense Role",
+      "n": 5,
+      "catalog_ids": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "duration_s": 0.009
+    }
+  ],
+  "planner": [
+    {
+      "name": "marketer\u2192DA",
+      "duration_s": 1.156,
+      "blocked": false,
+      "error": null,
+      "catalog_source": "mcp",
+      "extraction_notes": "skipped_ollama_confirmed_ids (+deterministic_union)",
+      "gaps": [
+        "data_viz",
+        "data_wrangling",
+        "communication",
+        "statistics",
+        "python",
+        "business_intelligence",
+        "ab_testing"
+      ],
+      "n_courses": 9,
+      "weeks": 27.5,
+      "months": 6.3,
+      "hours_total": 220,
+      "course_ids": [
+        "COURSERA-COMM-101",
+        "COURSERA-PY-101",
+        "COURSERA-SQL-101",
+        "COURSERA-PANDAS-101",
+        "COURSERA-STAT-101",
+        "COURSERA-BI-101",
+        "COURSERA-VIZ-101",
+        "COURSERA-WRANGLE-101",
+        "COURSERA-AB-101"
+      ],
+      "schema_ok": true,
+      "has_disclaimer": true,
+      "false_missing": []
+    },
+    {
+      "name": "swe\u2192MLE",
+      "duration_s": 0.825,
+      "blocked": false,
+      "error": null,
+      "catalog_source": "mcp",
+      "extraction_notes": "skipped_ollama_confirmed_ids (+deterministic_union)",
+      "gaps": [
+        "ml_fundamentals",
+        "supervised_ml",
+        "mlops",
+        "model_eval",
+        "deep_learning",
+        "docker",
+        "feature_eng",
+        "apis",
+        "python"
+      ],
+      "n_courses": 12,
+      "weeks": 36.3,
+      "months": 8.4,
+      "hours_total": 363,
+      "course_ids": [
+        "COURSERA-LINUX-101",
+        "COURSERA-PY-101",
+        "COURSERA-DOCKER-101",
+        "COURSERA-API-101",
+        "COURSERA-PANDAS-101",
+        "COURSERA-PY-201",
+        "COURSERA-STAT-101",
+        "COURSERA-ML-101",
+        "COURSERA-DL-101",
+        "COURSERA-FEATURE-101"
+      ],
+      "schema_ok": true,
+      "has_disclaimer": true,
+      "false_missing": [
+        "python"
+      ]
+    },
+    {
+      "name": "empty skills",
+      "duration_s": 2.279,
+      "blocked": false,
+      "error": null,
+      "catalog_source": "mcp",
+      "extraction_notes": "pydantic_ai",
+      "gaps": [
+        "user_research",
+        "wireframing",
+        "figma",
+        "prototyping",
+        "usability",
+        "ui_design",
+        "communication",
+        "information_arch",
+        "design_systems"
+      ],
+      "n_courses": 8,
+      "weeks": 33.4,
+      "months": 7.7,
+      "hours_total": 167,
+      "course_ids": [
+        "COURSERA-COMM-101",
+        "COURSERA-UX-101",
+        "COURSERA-UX-201",
+        "COURSERA-WIRE-101",
+        "COURSERA-PROTO-101",
+        "COURSERA-UI-101",
+        "COURSERA-USAB-101",
+        "COURSERA-DSYS-101"
+      ],
+      "schema_ok": true,
+      "has_disclaimer": true,
+      "false_missing": []
+    },
+    {
+      "name": "unknown role",
+      "duration_s": 0.648,
+      "blocked": false,
+      "error": "Unknown target role: astronaut",
+      "catalog_source": "mcp",
+      "extraction_notes": "skipped_ollama_confirmed_ids (+deterministic_union)",
+      "gaps": [],
+      "n_courses": 0,
+      "weeks": null,
+      "months": null,
+      "hours_total": null,
+      "course_ids": [],
+      "false_missing": []
+    },
+    {
+      "name": "hours effect 4",
+      "duration_s": 0.626,
+      "blocked": false,
+      "error": null,
+      "catalog_source": "mcp",
+      "extraction_notes": "skipped_ollama_confirmed_ids (+deterministic_union)",
+      "gaps": [
+        "statistics",
+        "ml_fundamentals",
+        "data_wrangling",
+        "pandas",
+        "data_viz",
+        "model_eval",
+        "communication",
+        "numpy"
+      ],
+      "n_courses": 8,
+      "weeks": 57.5,
+      "months": 13.2,
+      "hours_total": 230,
+      "course_ids": [
+        "COURSERA-COMM-101",
+        "COURSERA-PY-101",
+        "COURSERA-PANDAS-101",
+        "COURSERA-PY-201",
+        "COURSERA-STAT-101",
+        "COURSERA-VIZ-101",
+        "COURSERA-WRANGLE-101",
+        "COURSERA-ML-101"
+      ],
+      "schema_ok": true,
+      "has_disclaimer": true,
+      "false_missing": []
+    },
+    {
+      "name": "hours effect 20",
+      "duration_s": 0.625,
+      "blocked": false,
+      "error": null,
+      "catalog_source": "mcp",
+      "extraction_notes": "skipped_ollama_confirmed_ids (+deterministic_union)",
+      "gaps": [
+        "statistics",
+        "ml_fundamentals",
+        "data_wrangling",
+        "pandas",
+        "data_viz",
+        "model_eval",
+        "communication",
+        "numpy"
+      ],
+      "n_courses": 8,
+      "weeks": 11.5,
+      "months": 2.6,
+      "hours_total": 230,
+      "course_ids": [
+        "COURSERA-COMM-101",
+        "COURSERA-PY-101",
+        "COURSERA-PANDAS-101",
+        "COURSERA-PY-201",
+        "COURSERA-STAT-101",
+        "COURSERA-VIZ-101",
+        "COURSERA-WRANGLE-101",
+        "COURSERA-ML-101"
+      ],
+      "schema_ok": true,
+      "has_disclaimer": true,
+      "false_missing": []
+    }
+  ],
+  "guardrails": {
+    "third_party": false,
+    "self_ok": true,
+    "email": false,
+    "job_guarantee": true
+  }
+}

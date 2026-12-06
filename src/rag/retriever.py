@@ -62,7 +62,11 @@ def retrieve_for_transition(
     background: str = "",
     n_results: int = 10,
 ) -> list[dict[str, Any]]:
-    """Build a transition-focused retrieval query from role + gaps."""
+    """Build a transition-focused retrieval query from role + gaps.
+
+    Prefer course documents for catalog grounding; keep a few role/skill hits
+    for context without crowding out course IDs.
+    """
     gap_txt = ", ".join(gap_skills)
     query = (
         f"Career transition to {target_role}. "
@@ -70,7 +74,15 @@ def retrieve_for_transition(
         f"Missing skills: {gap_txt}. "
         f"Recommend relevant courses and skill definitions."
     )
-    return retrieve(query, n_results=n_results)
+    # Over-fetch then re-rank so course catalog_ids are available to the planner.
+    pool = retrieve(query, n_results=max(n_results * 2, 12))
+    courses = [d for d in pool if (d.get("metadata") or {}).get("doc_type") == "course"]
+    others = [d for d in pool if (d.get("metadata") or {}).get("doc_type") != "course"]
+    if not courses:
+        # Explicit course-only pass when mixed retrieval underserves courses
+        courses = retrieve(query, n_results=n_results, doc_type="course")
+    merged = courses + others
+    return merged[:n_results]
 
 
 def _keyword_fallback(

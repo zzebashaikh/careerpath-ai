@@ -13,7 +13,12 @@ import sys
 from pathlib import Path
 from typing import Any, Optional
 
+from src.timing import timed_stage
+
 ROOT = Path(__file__).resolve().parents[1]
+
+# MCP subprocess startup + tool round-trip budget (seconds)
+MCP_SESSION_TIMEOUT_S = float(os.getenv("CAREERPATH_MCP_TIMEOUT", "90"))
 
 
 class MCPCatalogClient:
@@ -70,14 +75,28 @@ class MCPCatalogClient:
         return [t.name for t in listed.tools]
 
 
-def _run_async(coro):
+def _run_async(coro, *, timeout_s: float | None = None):
+    timeout_s = MCP_SESSION_TIMEOUT_S if timeout_s is None else timeout_s
+
+    async def _with_timeout():
+        return await asyncio.wait_for(coro, timeout=timeout_s)
+
     try:
-        return asyncio.run(coro)
+        return asyncio.run(_with_timeout())
+    except asyncio.TimeoutError as exc:
+        raise TimeoutError(
+            f"MCP operation exceeded {timeout_s:.0f}s. "
+            "Check that scripts/run_mcp.py starts cleanly and is not blocked."
+        ) from exc
     except RuntimeError as exc:
         if "running event loop" in str(exc).lower():
             loop = asyncio.new_event_loop()
             try:
-                return loop.run_until_complete(coro)
+                return loop.run_until_complete(asyncio.wait_for(coro, timeout=timeout_s))
+            except asyncio.TimeoutError as te:
+                raise TimeoutError(
+                    f"MCP operation exceeded {timeout_s:.0f}s."
+                ) from te
             finally:
                 loop.close()
         raise
@@ -90,7 +109,8 @@ def call_mcp_tool_sync(name: str, arguments: Optional[dict[str, Any]] = None) ->
         async with MCPCatalogClient() as client:
             return await client.call_tool(name, arguments)
 
-    return _run_async(_run())
+    with timed_stage("mcp.tool", detail=name):
+        return _run_async(_run())
 
 
 def call_mcp_tools_batch(calls: list[tuple[str, dict[str, Any]]]) -> list[Any]:
@@ -103,7 +123,43 @@ def call_mcp_tools_batch(calls: list[tuple[str, dict[str, Any]]]) -> list[Any]:
                 out.append(await client.call_tool(name, args))
             return out
 
-    return _run_async(_run())
+    with timed_stage("mcp.batch", detail=f"{len(calls)} calls"):
+        return _run_async(_run())
+
+
+def warm_catalog_via_mcp() -> dict[str, Any]:
+    """List + hydrate courses/roles in a single MCP subprocess (avoids reconnect storms)."""
+
+    async def _run() -> dict[str, Any]:
+        async with MCPCatalogClient() as client:
+            courses = await client.call_tool("list_courses", {})
+            roles = await client.call_tool("list_roles", {})
+            skills = await client.call_tool("list_skills", {})
+            by_id: dict[str, dict] = {}
+            if isinstance(courses, list):
+                for c in courses:
+                    cid = c.get("catalog_id")
+                    if not cid:
+                        continue
+                    full = await client.call_tool("get_course", {"catalog_id": cid})
+                    if isinstance(full, dict) and full.get("catalog_id") and not full.get("error"):
+                        by_id[full["catalog_id"]] = full
+            role_map: dict[str, Any] = {}
+            if isinstance(roles, list):
+                for r in roles:
+                    rid = r.get("id")
+                    if not rid:
+                        continue
+                    req = await client.call_tool("get_job_market_skills", {"role_id": rid})
+                    role_map[rid] = req if isinstance(req, dict) else r
+            return {
+                "courses_by_id": by_id,
+                "roles": role_map,
+                "skills": skills if isinstance(skills, list) else [],
+            }
+
+    with timed_stage("mcp.warm_catalog_single_session"):
+        return _run_async(_run())
 
 
 def mcp_or_local(tool_name: str, arguments: Optional[dict[str, Any]] = None, local_fn=None) -> Any:
